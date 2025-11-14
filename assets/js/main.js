@@ -20,6 +20,31 @@ function on(id, evt, fn){ const el = document.getElementById(id); if(el) el.addE
 
 // attach basic handlers if present on index.html
 document.addEventListener('DOMContentLoaded', ()=>{
+  // Intro plays only once per tab/session. If sessionStorage flag set, skip intro.
+  try{
+    const intro = document.getElementById('introScreen');
+    const main = document.getElementById('mainContent');
+    const played = sessionStorage.getItem('introPlayed');
+    if(played){
+      // hide intro immediately and ensure main content is visible
+      if(intro) intro.style.display = 'none';
+      if(main){ main.style.opacity = 1; main.style.animation = 'none'; }
+    } else if(intro){
+      // when intro finishes (fade out animation), mark as played and hide it
+      const handler = (e)=>{
+        // react to the introFadeOut animation end (or final animation)
+        if(e.animationName === 'introFadeOut'){
+          try{ sessionStorage.setItem('introPlayed','1'); }catch(_){}
+          // hide intro after a short delay to allow visibility change
+          setTimeout(()=>{ if(intro) intro.style.display='none'; if(main) main.style.opacity=1; }, 60);
+          intro.removeEventListener('animationend', handler);
+        }
+      };
+      intro.addEventListener('animationend', handler);
+    }
+  }catch(e){/* ignore storage errors */}
+
+  // Attach navigation handlers
   on('btnMood', 'click', openMoodGalaxy);
   on('btnJournal', 'click', goJournalGarden);
   on('btnBreathe', 'click', goBreathe);
