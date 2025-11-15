@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI Health Assistant — MindScape</title>
+  <link rel="stylesheet" href="assets/css/chat-health.css" />
+</head>
+<body>
+  <div class="chat-app">
+    <header class="chat-header">
+      <div class="brand">AI Health Assistant</div>
+      <div class="desc">एक दोस्ताना और मददगार हेल्थ असिस्टेंट — सामान्य स्वास्थ्य और wellbeing सुझाव (हिंदी में)</div>
+    </header>
+
+    <main class="chat-main">
+      <div id="messages" class="messages" aria-live="polite"></div>
+      <div id="typingIndicator" class="typing hidden">AI टाइप कर रहा है…</div>
+    </main>
+
+    <form id="chatForm" class="chat-form" action="#" onsubmit="return false;">
+      <div class="input-wrap">
+        <input id="chatInput" placeholder="अपना सवाल यहाँ लिखें — उदाहरण: नींद सुधारने के उपाय" autocomplete="off" />
+        <button id="sendBtn" type="button">Send</button>
+      </div>
+    </form>
+
+    <footer class="chat-footer">सिर्फ सामान्य सलाह — कोई diagnosis या दवा-सुझाव नहीं। इमरजेंसी के लिए कृपया स्थानीय आपातकालीन सेवाओं से संपर्क करें।</footer>
+  </div>
+
+  <script src="assets/js/chat-health.js" defer></script>
+</body>
+</html>
