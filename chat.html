@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MindScape — AI Chat</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="assets/css/chat.css">
+</head>
+<body>
+  <header class="header">
+    <h1 class="main-title">Welcome to MindScape...</h1>
+    <p class="subtitle">Interactive Mental Wellness Playground</p>
+  </header>
+
+  <main class="container" style="padding-top:110px;">
+    <nav class="site-nav"><a href="index.html">Back</a></nav>
+
+    <section class="card" style="padding:18px;margin-top:10px;">
+      <h2>AI Support Chat</h2>
+      <p class="soft-text">This chat uses a client-side generative model. For security, provide your API key when asked.<br/><strong>Warning:</strong> Storing API keys in the browser is insecure. Prefer a server proxy when possible.</p>
+
+      <div id="chatWrap" class="chat-wrap">
+        <div id="messages" class="messages"></div>
+        <div id="typingIndicator" class="typing hidden">AI is typing<span class="dots">...</span></div>
+      </div>
+
+      <div class="chat-controls">
+        <input id="promptInput" type="text" placeholder="How can I help you today?" />
+        <button id="sendBtn" class="cta">Send</button>
+        <button id="setKey" class="cta" style="background:linear-gradient(90deg,#f6d365,#fda085);">Set API Key</button>
+      </div>
+
+      <div style="margin-top:12px;display:flex;gap:10px;align-items:center">
+        <button id="clearChat" class="cta" style="background:linear-gradient(90deg,#ffd166,#ffb347);">Clear Chat</button>
+        <div class="soft-text">Key stored in session only. Use a fresh tab to re-enter.</div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="assets/js/firebase.js"></script>
+  <script type="module" src="assets/js/chat-health.js"></script>
+</body>
+</html>

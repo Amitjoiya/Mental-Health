@@ -1,0 +1,47 @@
+/* Simple, isolated styles for the Agora Video Call UI */
+:root{
+  --vc-bg:#0f1724;
+  --vc-accent:#00d4ff;
+  --vc-muted:#9aa8b2;
+  --vc-panel: rgba(255,255,255,0.04);
+}
+
+/* ensure this file only styles video-call related classes to avoid collisions */
+#video-call{padding:24px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);}
+.vc-wrapper{display:flex;flex-direction:column;gap:16px;max-width:1100px;margin:0 auto}
+.vc-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px;border-radius:10px;background:var(--vc-panel);backdrop-filter:blur(6px)}
+.vc-controls label{color:var(--vc-muted);font-size:13px;display:flex;flex-direction:column;padding:6px}
+.vc-controls input{margin-top:6px;padding:8px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:#fff;min-width:200px}
+.vc-buttons{display:flex;gap:8px;align-items:center;margin-left:8px}
+.btn{padding:8px 12px;border-radius:8px;border:0;background:rgba(255,255,255,0.03);color:#fff;cursor:pointer;transition:transform .12s ease,background .12s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:linear-gradient(90deg,var(--vc-accent),#6fffd8);color:#042;box-shadow:0 6px 18px rgba(0,212,255,0.08)}
+
+.vc-stage{display:flex;gap:12px;align-items:flex-start}
+.player{background:#000;border-radius:10px;overflow:hidden;flex:1;min-height:220px;display:flex;align-items:center;justify-content:center;position:relative}
+.local-player{width:320px;height:240px;flex:0 0 320px;border:2px solid rgba(255,255,255,0.04)}
+.remote-list{display:flex;flex-wrap:wrap;gap:12px;flex:1}
+.remote-player{width:300px;height:200px;border-radius:8px;overflow:hidden;background:#111;position:relative;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(2,6,23,0.6)}
+.remote-player.fade-in{animation:vc-fade-in .25s ease both}
+.remote-player.fade-out{animation:vc-fade-out .25s ease both}
+
+@keyframes vc-fade-in{from{opacity:0;transform:translateY(6px) scale(.99)}to{opacity:1;transform:none}}
+@keyframes vc-fade-out{from{opacity:1;transform:none}to{opacity:0;transform:translateY(6px) scale(.98)}}
+
+.player .placeholder{color:var(--vc-muted);font-size:14px;padding:12px}
+
+/* responsive */
+@media (max-width:900px){
+  .vc-stage{flex-direction:column}
+  .local-player{width:100%;height:260px}
+  .remote-player{width:100%;height:220px}
+}
+
+/* small control icons */
+.btn.small{padding:6px 8px;font-size:13px}
+
+/* subtle focus styles */
+input:focus{outline:2px solid rgba(0,212,255,0.12)}
+
+/* ensure visuals don't impact rest of site */
+#video-call *{box-sizing:border-box}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MindScape — Video Call</title>
+  <link rel="stylesheet" href="css/global.css"> <!-- keep site chrome/styles -->
+  <link rel="stylesheet" href="assets/css/video-call.css"> <!-- video-call specific styles -->
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner container">
+      <div class="topbar-left"></div>
+      <div class="topbar-center">
+        <div class="brand-wrap">
+          <h1 class="top-title">MindScape — Video Call</h1>
+          <p class="top-sub">Private peer calls for support & practice</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <a href="index.html" class="top-link">Back</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="vc-main container">
+    <section class="vc-hero vc-panel">
+      <div class="vc-controls">
+        <input id="channelInput" class="vc-input" placeholder="Channel name (e.g. session-123)" />
+        <button id="joinBtn" class="vc-btn">Join Call</button>
+        <button id="leaveBtn" class="vc-btn secondary" disabled>Leave</button>
+        <button id="muteAudioBtn" class="vc-btn" disabled>Mute Audio</button>
+        <button id="muteVideoBtn" class="vc-btn" disabled>Mute Video</button>
+      </div>
+
+      <div class="vc-stage">
+        <div class="vc-local video-box" id="local-player">
+          <div class="vc-label">You</div>
+        </div>
+        <div class="vc-remote-list" id="remote-playerlist" aria-live="polite"></div>
+      </div>
+
+      <div class="vc-info">
+        <small>Video powered by Agora. This feature is independent from the AI assistant.</small>
+      </div>
+    </section>
+  </main>
+
+  <!-- Agora Web SDK (NG) -->
+  <script src="https://cdn.agora.io/sdk/release/AgoraRTC_N-4.17.0.js"></script>
+  <script src="assets/js/video-call.js" defer></script>
+</body>
+</html>

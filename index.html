@@ -5,11 +5,24 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>MindScape — Mental Health Companion</title>
   <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
-  <header class="header">
-    <h1 class="main-title">Welcome to MindScape...</h1>
-    <p class="subtitle">Interactive Mental Wellness Playground</p>
+  <header class="topbar">
+    <div class="topbar-inner container">
+      <div class="topbar-left" aria-hidden="true"></div>
+      <div class="topbar-center">
+        <div class="brand-wrap">
+          <h1 class="top-title">Welcome to MindScape</h1>
+          <p class="top-sub">Interactive Mental Wellness Playground</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <a href="signup.html" id="hdrSignup" class="top-link">Sign Up</a>
+        <a href="login.html" id="hdrLogin" class="top-link">Login</a>
+        <button id="hdrLogout" class="btn-logout" title="Logout">Logout</button>
+      </div>
+    </div>
   </header>
 
   <!-- Full-screen intro (plays on page load) -->
@@ -21,25 +34,87 @@
   <!-- Main content hidden initially until intro finishes -->
   <div id="mainContent">
   <main id="app">
-    <!-- Landing / Hero -->
+    <!-- Landing / Hero + Scrollable feature descriptions -->
     <section id="landing" class="screen">
       <div class="universe">
-          <div class="floating-shapes">
-            <span class="shape s1"></span>
-            <span class="shape s2"></span>
-            <span class="shape s3"></span>
-          </div>
-          <h1 class="hero-title">Explore your MindScape</h1>
-          <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
-            <button id="btnMood" class="cta">Mood Galaxy</button>
-            <button id="btnJournal" class="cta">Journal Garden</button>
-            <button id="btnBreathe" class="cta">Breathe</button>
-            <button id="btnRelax" class="cta">Relax</button>
-            <button id="btnSafe" class="cta">SafeRoom</button>
-            <button id="btnDashboard" class="cta">Dashboard</button>
-            <button id="btnGame" class="cta">Mind Game</button>
-          </div>
+        <div class="floating-shapes">
+          <span class="shape s1"></span>
+          <span class="shape s2"></span>
+          <span class="shape s3"></span>
         </div>
+        <div class="hero-content">
+          <h2 id="dynamicGreeting" class="greeting-text" aria-live="polite"></h2>
+          <h1 class="hero-title">Explore your MindScape</h1>
+          <p class="hero-sub">Discover tools to support your mental wellbeing.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scrollable feature description sequence -->
+    <section id="features-list">
+      <div class="feature-section" id="section-mood">
+        <div class="feature-card" id="mood-galaxy" data-anim="slide-left">
+          <h3 class="feature-title">Mood Galaxy</h3>
+          <p class="feature-desc">Explore feelings as colourful planets. Visualise mood patterns and save quick reflections.</p>
+          <a class="feature-link" href="mood.html">Open Mood Galaxy →</a>
+        </div>
+      </div>
+
+      <div class="feature-section" id="section-journal">
+        <div class="feature-card" id="journal-garden" data-anim="slide-right">
+          <h3 class="feature-title">Journal Garden</h3>
+          <p class="feature-desc">Write short entries and watch them grow into an emotion garden — export or revisit anytime.</p>
+          <a class="feature-link" href="journal.html">Open Journal Garden →</a>
+        </div>
+      </div>
+
+      <div class="feature-section" id="section-breathe">
+        <div class="feature-card" id="breathe" data-anim="fade-scale">
+          <h3 class="feature-title">Breathe</h3>
+          <p class="feature-desc">Guided breathing exercises with soothing visuals to help you ground and relax.</p>
+          <a class="feature-link" href="breathe.html">Start Breathing →</a>
+        </div>
+      </div>
+
+      <div class="feature-section" id="section-relax">
+        <div class="feature-card" id="relax" data-anim="float-up">
+          <h3 class="feature-title">Relax</h3>
+          <p class="feature-desc">Short calming practices and rotating quotes designed to reduce stress and promote calm.</p>
+          <a class="feature-link" href="relax.html">Open Relax Zone →</a>
+        </div>
+      </div>
+
+      <div class="feature-section" id="section-safe">
+        <div class="feature-card" id="safe-room" data-anim="slide-up">
+          <h3 class="feature-title">SafeRoom</h3>
+          <p class="feature-desc">A quiet, accessible space with grounding steps and emergency resources when you need them most.</p>
+          <a class="feature-link" href="crisis.html">Enter SafeRoom →</a>
+        </div>
+      </div>
+
+      <div class="feature-section" id="section-dashboard">
+        <div class="feature-card" id="dashboard" data-anim="mix">
+          <h3 class="feature-title">Dashboard</h3>
+          <p class="feature-desc">Track trends, export your history, and visualise mood data in an intuitive timeline.</p>
+          <a class="feature-link" href="dashboard.html">View Dashboard →</a>
+        </div>
+      </div>
+
+      <div class="feature-section" id="section-game">
+        <div class="feature-card" id="game" data-anim="mix">
+          <h3 class="feature-title">Mind Game</h3>
+          <p class="feature-desc">Short interactive games designed to shift attention and boost positive mood states.</p>
+          <a class="feature-link" href="game.html">Play Mind Game →</a>
+        </div>
+      </div>
+
+      <div class="feature-section" id="section-ai">
+        <div class="feature-card" id="ai-assistant" data-anim="mix">
+          <h3 class="feature-title">AI Health Assistant</h3>
+          <p class="feature-desc">A friendly assistant that offers supportive suggestions — not medical advice. Hindi-friendly responses.</p>
+          <a class="feature-link" href="chat-health.html">Open AI Assistant →</a>
+        </div>
+      </div>
     </section>
 
     <!-- Mood Galaxy -->
@@ -120,19 +195,66 @@
       </div>
     </div>
 
-    <nav class="site-nav">
-      <a href="index.html" class="site-brand">MindScape</a>
-      <a href="mood.html">Mood Galaxy</a>
-      <a href="journal.html">Journal Garden</a>
-      <a href="breathe.html">Breathe</a>
-      <a href="relax.html">Relax</a>
-      <a href="crisis.html">SafeRoom</a>
-      <a href="dashboard.html">Dashboard</a>
-      <a href="game.html">Game</a>
-    </nav>
+    <aside class="sidebar">
+      <nav class="site-nav">
+        <a href="index.html" class="nav-brand">MindScape</a>
+        <a href="mood.html" class="nav-btn" data-tooltip="Track emotions visually 🌈" data-target="#mood-galaxy"><span class="icon">🪐</span><span>Mood Galaxy</span></a>
+        <a href="journal.html" class="nav-btn" data-tooltip="Write & reflect ✍️" data-target="#journal-garden"><span class="icon">🌱</span><span>Journal Garden</span></a>
+        <a href="breathe.html" class="nav-btn" data-tooltip="Relax with guided breathing 🌬️" data-target="#breathe"><span class="icon">💨</span><span>Breathe</span></a>
+        <a href="relax.html" class="nav-btn" data-tooltip="Short calming practices 🕊️" data-target="#relax"><span class="icon">🛋️</span><span>Relax</span></a>
+        <a href="crisis.html" class="nav-btn" data-tooltip="Grounding steps & help 🛟" data-target="#safe-room"><span class="icon">🛟</span><span>SafeRoom</span></a>
+        <a href="dashboard.html" class="nav-btn" data-tooltip="View mood trends 📊" data-target="#dashboard"><span class="icon">📈</span><span>Dashboard</span></a>
+  <a href="game.html" class="nav-btn" data-tooltip="Quick mood-shifting games 🎮" data-target="#game"><span class="icon">🎮</span><span>Game</span></a>
+  <a href="video.html" class="nav-btn" data-tooltip="Start a video call 🎥" data-target="#video-call"><span class="icon">📹</span><span>Video Call</span></a>
+  <a href="chat-health.html" id="btnAI" class="nav-btn ai-btn" data-tooltip="Chat with a friendly assistant 🤖" data-target="#ai-assistant"><span class="icon">🤖</span><span>AI Health Assistant</span></a>
+      </nav>
+
+      <!-- vertical timeline synced with sections -->
+      <div class="timeline" aria-hidden="true">
+        <div class="tl-line"></div>
+        <div class="tl-dots">
+          <span class="tl-dot" data-target="#mood-galaxy"></span>
+          <span class="tl-dot" data-target="#journal-garden"></span>
+          <span class="tl-dot" data-target="#breathe"></span>
+          <span class="tl-dot" data-target="#relax"></span>
+          <span class="tl-dot" data-target="#safe-room"></span>
+          <span class="tl-dot" data-target="#dashboard"></span>
+          <span class="tl-dot" data-target="#game"></span>
+          <span class="tl-dot" data-target="#ai-assistant"></span>
+        </div>
+      </div>
+    </aside>
+    <!-- Video Call Section -->
+    <section id="video-call" class="screen hidden">
+      <h2>Video Call</h2>
+      <div class="vc-wrapper">
+        <div class="vc-controls">
+          <label>App ID: <input id="appIdInput" type="text" placeholder="Your Agora App ID"></label>
+          <label>Channel: <input id="channelInput" type="text" placeholder="Channel name"></label>
+          <label>Token (optional): <input id="tokenInput" type="text" placeholder="Token (leave blank if using app certificate)"></label>
+          <div class="vc-buttons">
+            <button id="joinBtn" class="btn primary">Join</button>
+            <button id="leaveBtn" class="btn" disabled>Leave</button>
+            <button id="micBtn" class="btn" title="Toggle Microphone" disabled>Mute</button>
+            <button id="camBtn" class="btn" title="Toggle Camera" disabled>Hide Cam</button>
+          </div>
+        </div>
+
+        <div class="vc-stage">
+          <div id="local-player" class="player local-player" aria-label="Local video"></div>
+          <div id="remote-playerlist" class="remote-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
   </main>
   </div>
 
+  <script type="module" src="assets/js/firebase.js"></script>
+  <script type="module" src="assets/js/auth-guard.js"></script>
+  <script src="assets/js/homepage-effects.js" defer></script>
+  <!-- Agora SDK and video-call logic -->
+  <script src="https://download.agora.io/sdk/release/AgoraRTC_N-4.17.0.js"></script>
+  <script src="assets/js/index.js" defer></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>

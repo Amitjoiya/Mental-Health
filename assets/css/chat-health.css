@@ -1,0 +1,62 @@
+/* Chat Health CSS - glassmorphism, gradients, responsive */
+:root{
+  --bg1: linear-gradient(135deg,#a8edea 0%, #fed6e3 100%);
+  --glass: rgba(255,255,255,0.08);
+  --accent: #6dd3ff;
+  --aiBubble: rgba(255,255,255,0.06);
+  --userBubble: linear-gradient(90deg,#ffd6a5,#ffb4a2);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial}
+body{
+  background: radial-gradient(circle at 10% 10%, #f0f7ff, transparent 20%), var(--bg1);
+  display:flex;align-items:center;justify-content:center;padding:24px;
+}
+
+.chat-app{
+  width:100%;
+  max-width:920px;
+  height:100%;
+  max-height:820px;
+  display:flex;flex-direction:column;
+  background: rgba(255,255,255,0.04);
+  border-radius:18px;
+  box-shadow: 0 10px 30px rgba(2,6,23,0.35);
+  overflow:hidden;
+  backdrop-filter: blur(8px) saturate(120%);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.chat-header{padding:18px 20px;border-bottom:1px solid rgba(255,255,255,0.03);}
+.brand{font-weight:700;color:#021; font-size:18px}
+.desc{font-size:13px;color:rgba(2,8,15,0.6);margin-top:6px}
+
+.chat-main{flex:1;position:relative;display:flex;flex-direction:column;padding:18px;gap:8px;overflow:auto}
+.messages{display:flex;flex-direction:column;gap:12px;padding-bottom:6px}
+
+.message{max-width:78%;padding:12px 14px;border-radius:14px;line-height:1.35;box-shadow:0 4px 14px rgba(2,8,15,0.12);opacity:0;transform:translateY(6px);animation:fadeInUp .28s forwards}
+.message.ai{align-self:flex-start;background:var(--aiBubble);border:1px solid rgba(255,255,255,0.03);color:#001}
+.message.user{align-self:flex-end;background:var(--userBubble);color:#081}
+.message .meta{font-size:11px;color:rgba(2,8,15,0.5);margin-bottom:6px}
+
+.typing{padding:6px 12px;border-radius:12px;background:rgba(0,0,0,0.06);color:#022;width:max-content;margin-left:6px}
+.hidden{display:none}
+
+.chat-form{padding:14px;border-top:1px solid rgba(255,255,255,0.03);background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);}
+.input-wrap{display:flex;gap:8px}
+#chatInput{flex:1;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#021;outline:none;font-size:15px}
+#sendBtn{padding:10px 14px;border-radius:12px;border:none;background:linear-gradient(90deg,#6dd3ff,#6bc1ff);color:#021;font-weight:600;cursor:pointer}
+#sendBtn:active{transform:translateY(1px)}
+
+.chat-footer{font-size:12px;padding:10px 16px;color:rgba(2,8,15,0.6);border-top:1px solid rgba(255,255,255,0.02);}
+
+@keyframes fadeInUp{
+  to{opacity:1;transform:none}
+}
+
+@media (max-width:640px){
+  .chat-app{height:100vh;border-radius:0;max-height:none}
+  .message{max-width:86%}
+  .brand{font-size:16px}
+}
